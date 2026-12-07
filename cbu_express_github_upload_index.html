@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>CBU Express | Book Your Journey</title>
+<style>
+:root{--navy:#101b35;--blue:#183b70;--gold:#f2b544;--ink:#172033;--muted:#667085;--line:#e5e9f0;--bg:#f5f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#101b35,#1e477d);color:white;padding:20px max(5vw,20px) 62px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:1160px;margin:auto}
+.brand{font-weight:900;letter-spacing:1.8px;font-size:19px}.brand small{display:block;color:#f4c76e;font-size:10px;letter-spacing:2px;margin-top:3px}
+nav a{color:white;text-decoration:none;font-size:14px;margin-left:20px}
+.hero{max-width:1160px;margin:54px auto 0}.eyebrow{color:#f4c76e;font-size:12px;letter-spacing:2px;font-weight:800}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;max-width:700px;margin:14px 0}.hero p{color:#d9e3f2;max-width:600px;line-height:1.7}
+main{max-width:1160px;margin:-34px auto 60px;padding:0 20px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 12px 35px #12234412}
+h2{margin:0 0 8px;font-size:24px}.sub{color:var(--muted);margin:0 0 22px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.field label{display:block;font-size:12px;font-weight:750;margin-bottom:7px;color:#39445a}
+input,select{width:100%;padding:13px 12px;border:1px solid #d7deea;border-radius:10px;background:white;color:#172033;font:inherit;min-height:47px}
+input:focus,select:focus{outline:2px solid #9bb9e6;border-color:#3568aa}
+button{border:0;border-radius:10px;padding:14px 19px;background:var(--gold);color:#1c2638;font-weight:850;font-size:14px;cursor:pointer}
+button:hover{filter:brightness(.97)}button.secondary{background:#eaf0f8;color:#183b70}
+.search-actions{display:flex;justify-content:flex-end;margin-top:18px}
+.section{margin-top:35px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
+.operator{font-weight:850;font-size:17px}.route{font-size:13px;color:var(--muted);margin:10px 0}.fare{font-size:25px;font-weight:900;color:#183b70}.note{font-size:12px;color:var(--muted);margin-top:6px}
+.feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:#fff;border:1px solid var(--line);padding:17px;border-radius:13px}.feature b{display:block;margin-bottom:5px}.feature span{font-size:13px;color:var(--muted)}
+#booking{display:none;margin-top:24px}.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.full{grid-column:1/-1}
+.seats{display:grid;grid-template-columns:repeat(4, minmax(42px,1fr));gap:9px;max-width:310px;margin-top:12px}
+.seat{background:#eef2f7;border:1px solid #d8e0eb;padding:11px 5px;border-radius:8px;text-align:center;font-weight:800;font-size:12px;cursor:pointer}
+.seat.selected{background:#183b70;color:white;border-color:#183b70}.seat.taken{background:#f2d9d9;color:#a34b4b;cursor:not-allowed}
+.notice{background:#fff7e5;border:1px solid #f5dfad;color:#684b12;padding:13px;border-radius:10px;font-size:13px;line-height:1.5}
+.success{background:#eaf8ef;border:1px solid #bde5c9;color:#176238;padding:15px;border-radius:10px;display:none;line-height:1.5}
+footer{background:#101b35;color:#dce5f1;padding:30px 20px;text-align:center;font-size:13px}footer b{color:#f4c76e}
+@media(max-width:760px){nav a{margin-left:10px;font-size:12px}.grid{grid-template-columns:1fr 1fr}.cards,.feature-row{grid-template-columns:1fr}.booking-grid{grid-template-columns:1fr}.full{grid-column:auto}.hero{margin-top:38px}.panel{padding:18px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}nav{align-items:flex-start;flex-direction:column}nav div:last-child{display:flex;gap:14px}nav a{margin:0}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+  <div class="brand">CBU EXPRESS COACHES<small>YOUR JOURNEY, OUR PRIORITY</small></div>
+  <div><a href="#book">Book a bus</a><a href="#routes">Routes & fares</a><a href="#contact">Contact</a></div>
+</nav>
+<div class="hero">
+  <div class="eyebrow">CBU EXPRESS COACHES RIDE · POWERED BY BMK ENTERPRISES</div>
+  <h1>Your journey starts with a simple booking.</h1>
+  <p>Find your route, choose your travel date and preferred bus operator. Book your seat with CBU Express.</p>
+</div>
+</header>
+<main>
+<section class="panel" id="book">
+  <h2>Book your bus ticket</h2>
+  <p class="sub">Choose your journey details to see the available booking options.</p>
+  <div class="grid">
+    <div class="field"><label for="from">Leaving from</label><select id="from"><option>Lusaka</option><option>Kabwe</option><option>Kapiri Mposhi</option></select></div>
+    <div class="field"><label for="to">Going to</label><select id="to"><option>Kitwe (CBU)</option></select></div>
+    <div class="field"><label for="date">Travel date</label><input id="date" type="date" min="2027-01-01" value="2027-01-01"></div>
+    <div class="field"><label for="time">Departure window</label><select id="time"><option value="06:00–08:00">Morning · 06:00–08:00 hrs</option><option value="12:00–13:00">Midday · 12:00–13:00 hrs</option></select></div>
+  </div>
+  <div class="search-actions"><button onclick="searchTrips()">Find available buses</button></div>
+</section>
+
+<section class="section">
+ <div class="feature-row">
+  <div class="feature"><b>2 coaches per trip</b><span>56 passengers per coach · 112 seats total</span></div>
+  <div class="feature"><b>Same departure time</b><span>Both coaches leave together</span></div>
+  <div class="feature"><b>Departure windows</b><span>06:00–08:00 or 12:00–13:00 hrs</span></div>
+ </div>
+</section>
+<section class="section" id="routes">
+ <div class="section-head"><div><h2>Popular routes</h2><p class="sub">Current published student travel fares to Kitwe.</p></div></div>
+ <div class="cards">
+  <div class="card"><div class="operator">Lusaka → Kitwe</div><div class="route">Direct campus-bound service</div><div class="fare">K400</div><div class="note">Per passenger · one way</div></div>
+  <div class="card"><div class="operator">Kabwe → Kitwe</div><div class="route">Direct campus-bound service</div><div class="fare">K380</div><div class="note">Per passenger · one way</div></div>
+  <div class="card"><div class="operator">Kapiri Mposhi → Kitwe</div><div class="route">Direct campus-bound service</div><div class="fare">K370</div><div class="note">Per passenger · one way</div></div>
+ </div>
+</section>
+
+<section class="section" id="results" style="display:none">
+ <h2>Available booking options</h2><p class="sub" id="resultSummary"></p>
+ <div class="cards" id="tripCards"></div>
+</section>
+
+<section class="panel" id="booking">
+ <h2>Passenger and seat details</h2><p class="sub" id="chosenTrip"></p>
+ <div class="booking-grid">
+  <div class="field"><label for="passenger">Passenger full name</label><input id="passenger" placeholder="Full name"></div>
+  <div class="field"><label for="phone">Passenger phone number</label><input id="phone" type="tel" placeholder="09XXXXXXXX"></div>
+  <div class="field"><label for="email">Email address (optional)</label><input id="email" type="email" placeholder="name@example.com"></div>
+  <div class="field"><label for="kinName">Next-of-kin full name</label><input id="kinName" placeholder="Next-of-kin name"></div>
+  <div class="field"><label for="kinPhone">Next-of-kin phone number</label><input id="kinPhone" type="tel" placeholder="09XXXXXXXX"></div>
+  <div class="full notice"><b>Automatic seat allocation:</b> The system assigns passengers to Coach 1 or Coach 2, with 56 seats per coach. Both coaches depart together at the selected departure time.</div>
+  <div class="full notice"><b>Payment and ticket delivery:</b> Mobile-money payment, email tickets and WhatsApp tickets will be connected before launch. This preview does not collect payments or issue valid tickets.</div>
+  <div class="full"><button onclick="createBooking()">Submit booking request</button></div>
+  <div class="full success" id="confirmation"></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><h2>Travel with confidence</h2><p class="sub">A simple, organised way to plan your trip.</p></div></div>
+ <div class="feature-row">
+  <div class="feature"><b>Easy online booking</b><span>Submit your journey and passenger details in a few steps.</span></div>
+  <div class="feature"><b>Multiple operators</b><span>Chigubu, Likili and Power Tools booking options.</span></div>
+  <div class="feature"><b>Booking support</b><span>Contact the BMK team for assistance with your reservation.</span></div>
+ </div>
+</section>
+</main>
+<footer id="contact"><b>CBU EXPRESS COACHES</b><br>YOUR JOURNEY, OUR PRIORITY<br><br>Powered by BMK Enterprises · CBU Express Ride<br>Booking support: 0972389676</footer>
+
+<script>
+const fares={"Lusaka":400,"Kabwe":380,"Kapiri Mposhi":370};
+let chosenTrip=null, allocated=null;
+function searchTrips(){
+ const from=document.getElementById('from').value;
+ const date=document.getElementById('date').value;
+ const time=document.getElementById('time').value;
+ if(!date){alert('Please select a travel date.');return}
+ const fare=fares[from];
+ chosenTrip={from,date,time,fare};
+ document.getElementById('resultSummary').textContent=
+   `${from} to Kitwe · ${new Date(date+'T00:00:00').toLocaleDateString()} · Both coaches depart ${time} hrs`;
+ document.getElementById('tripCards').innerHTML=`
+  <div class="card">
+   <div class="operator">CBU Express Coaches</div>
+   <div class="route">${from} → Kitwe (CBU)<br>${new Date(date+'T00:00:00').toLocaleDateString()}<br>Departure: ${time} hrs</div>
+   <div class="fare">K${fare}</div>
+   <div class="note">Per passenger · Both coaches leave together · 112 seats in total</div><br>
+   <button onclick="showPassengerForm()">Continue booking</button>
+  </div>`;
+ document.getElementById('results').style.display='block';
+ document.getElementById('booking').style.display='none';
+ document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+function showPassengerForm(){
+ document.getElementById('chosenTrip').textContent=
+ `${chosenTrip.from} to Kitwe · ${chosenTrip.date} · ${chosenTrip.time} hrs · K${chosenTrip.fare} per passenger`;
+ document.getElementById('booking').style.display='block';
+ document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+}
+function createBooking(){
+ const name=document.getElementById('passenger').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const kin=document.getElementById('kinName').value.trim();
+ const kinPhone=document.getElementById('kinPhone').value.trim();
+ if(!name||!phone||!kin||!kinPhone){alert('Please complete the passenger name, phone number and next-of-kin details.');return}
+ // Demo-only round-robin allocation across two 56-seat coaches.
+ const countKey='cbu-demo-booking-count';
+ let count=Number(sessionStorage.getItem(countKey)||0);
+ if(count>=112){alert('The demo capacity of 112 passengers has been reached.');return}
+ const coach=count<56?'Coach 1':'Coach 2';
+ const seat=(count%56)+1;
+ sessionStorage.setItem(countKey,String(count+1));
+ const ref='CBU'+Date.now().toString().slice(-8);
+ const box=document.getElementById('confirmation');
+ box.style.display='block';
+ box.innerHTML=`<b>Booking request created — demo only</b><br>
+ Reference: ${ref}<br>Passenger: ${escapeHtml(name)}<br>Phone: ${escapeHtml(phone)}<br>
+ Next of kin: ${escapeHtml(kin)} (${escapeHtml(kinPhone)})<br>
+ Route: ${chosenTrip.from} → Kitwe<br>Date: ${chosenTrip.date}<br>
+ Departure: ${chosenTrip.time} hrs<br>Allocated coach: ${coach}<br>Seat: ${String(seat).padStart(2,'0')}<br>
+ Total: K${chosenTrip.fare}<br><br>
+ <b>Important:</b> This is a browser demonstration only. The booking is not saved to a live database,
+ the seat is not truly reserved, and no payment, email or WhatsApp message has been sent.`;
+ box.scrollIntoView({behavior:'smooth'});
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body></html>
